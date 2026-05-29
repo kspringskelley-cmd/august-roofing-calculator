@@ -73,7 +73,7 @@
 
     /* ── HERO ────────────────────────────────────── */
     .hero {
-      background: #206bb5;
+      background: var(--navy);
       color: white;
       padding: 64px 5% 0;
     }
@@ -112,7 +112,9 @@
       color: white;
       font-size: 1.05rem;
       font-weight: 700;
-      padding: 16px 32px;
+      padding: 16px 56px;
+      min-width: 320px;
+      text-align: center;
       border-radius: 8px;
       text-decoration: none;
       transition: background .2s;
@@ -160,73 +162,15 @@
 
 
     /* ── CALCULATOR ──────────────────────────────── */
-    /* ── HERO CTA CARD ───────────────────────────── */
-    .hero-cta-card {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      background: url('img/tile-roof.jpg') center/cover no-repeat;
-      min-height: 460px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .hero-cta-card::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: rgba(0,0,0,.60);
-    }
-    .hero-cta-card-body {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      padding: 48px 36px;
-      color: white;
+    /* ── HERO PHOTO (right column) ───────────────── */
+    .hero-photo {
       width: 100%;
-    }
-    .hero-cta-card-eyebrow {
-      color: var(--orange);
-      font-size: .78rem;
-      font-weight: 700;
-      letter-spacing: .12em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .hero-cta-card h2 {
-      font-size: clamp(1.6rem, 2.5vw, 2.1rem);
-      font-weight: 800;
-      line-height: 1.15;
-      color: white;
-      margin-bottom: 16px;
-    }
-    .hero-cta-card p {
-      font-size: .98rem;
-      color: rgba(255,255,255,.85);
-      line-height: 1.65;
-      margin-bottom: 32px;
-      max-width: 380px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-    .hero-cta-card-btn {
+      height: 100%;
+      min-height: 420px;
+      object-fit: cover;
+      border-radius: 16px 16px 0 0;
       display: block;
-      width: 100%;
-      background: var(--orange);
-      color: white;
-      font-size: 1.08rem;
-      font-weight: 700;
-      padding: 17px 28px;
-      border-radius: 8px;
-      border: none;
-      cursor: pointer;
-      transition: background .2s, transform .1s;
-      margin-bottom: 14px;
-      font-family: inherit;
     }
-    .hero-cta-card-btn:hover { background: var(--orange-dark); }
-    .hero-cta-card-btn:active { transform: scale(.99); }
-    .hero-cta-card-disclaimer { font-size: .8rem; color: rgba(255,255,255,.58); }
 
     /* ── CONTENT SECTIONS ────────────────────────── */
     .section { padding: 72px 5%; max-width: 1100px; margin: 0 auto; }
@@ -497,22 +441,14 @@
 <section class="hero" id="calculator">
   <div class="hero-inner">
     <div class="hero-left">
-      <div class="hero-eyebrow">Your Southern California Roofing Experts</div>
-      <h1>Southern California Roof Replacement Cost Calculator</h1>
-      <p class="hero-sub">Get an instant, AI-powered cost estimate tailored to your home. Serving Beverly Hills, Malibu, Calabasas, Thousand Oaks, Pasadena, Santa Clarita, Simi Valley, Montecito, and surrounding communities.</p>
-      <a class="hero-cta" href="tel:+18059739515">📞 Call for a Free Estimate</a>
+      <div class="hero-eyebrow">Southern California Roof Replacement Cost Calculator</div>
+      <h1>What Will Your New Roof Cost?</h1>
+      <p class="hero-sub">Answer a few quick questions and get an instant, personalized, AI-powered cost estimate tailored to your home.<br><br>Serving Beverly Hills, Malibu, Calabasas, Thousand Oaks, Pasadena, Santa Clarita, Simi Valley, Montecito, and surrounding communities.</p>
+      <a class="hero-cta" href="#" onclick="openPSAICalculator(); return false;">Calculate My Roof Cost →</a>
       <div class="hero-disclaimer">No pressure. No obligation. Just honest answers.</div>
     </div>
     <div class="hero-cta-wrap">
-      <div class="hero-cta-card">
-        <div class="hero-cta-card-body">
-          <div class="hero-cta-card-eyebrow">Free Instant Estimate</div>
-          <h2>What Will Your New Roof Cost?</h2>
-          <p>Answer a few quick questions and get a personalized estimate for your Southern California home — powered by PSAI's AI roofing calculator.</p>
-          <button class="hero-cta-card-btn" onclick="openPSAICalculator()">Calculate My Roof Cost →</button>
-          <div class="hero-cta-card-disclaimer">No pressure. No obligation. Just honest answers.</div>
-        </div>
-      </div>
+      <img class="hero-photo" src="img/tile-roof.jpg" alt="Beautiful Southern California home with tile roof" />
     </div>
   </div>
 
