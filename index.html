@@ -120,13 +120,8 @@
     }
     .hero-cta:hover { background: var(--orange-dark); text-decoration: none; }
     .hero-disclaimer { font-size: .82rem; color: rgba(255,255,255,.6); }
-    .hero-calc-wrap {
-      align-self: center;
-    }
-    .hero-calc-wrap .calc-wrapper {
-      max-width: none;
-      width: 100%;
-      box-shadow: 0 16px 56px rgba(0,0,0,.32);
+    .hero-cta-wrap {
+      align-self: stretch;
     }
     .hero-trust {
       background: rgba(0,0,0,.28);
@@ -165,78 +160,73 @@
 
 
     /* ── CALCULATOR ──────────────────────────────── */
-    .calc-wrapper {
-      background: white;
+    /* ── HERO CTA CARD ───────────────────────────── */
+    .hero-cta-card {
+      position: relative;
       border-radius: 16px;
-      padding: 36px 40px;
-      max-width: 720px;
-      width: 100%;
-      margin: 0 auto;
-      box-shadow: 0 12px 48px rgba(0,0,0,.28);
-      text-align: left;
       overflow: hidden;
+      background: url('img/tile-roof.jpg') center/cover no-repeat;
+      min-height: 460px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .calc-wrapper h2 { font-size: 1.3rem; color: var(--navy); margin-bottom: 6px; }
-    .calc-wrapper .calc-desc { color: var(--muted); font-size: .9rem; margin-bottom: 24px; }
-
-    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    @media (max-width: 600px) { .calc-grid { grid-template-columns: 1fr; } .calc-wrapper { padding: 28px 22px; } }
-
-    .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
-    .form-group.full { grid-column: 1 / -1; }
-    label { font-size: .85rem; font-weight: 600; color: var(--navy); }
-    input[type="number"], select {
-      padding: 12px 14px; border: 1.5px solid var(--border);
-      border-radius: 8px; font-size: 1rem; color: var(--text);
-      background: var(--light); transition: border-color .2s;
-      appearance: none; -webkit-appearance: none;
-      width: 100%; box-sizing: border-box;
+    .hero-cta-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,.60);
     }
-    select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%235a6a7a' d='M6 8L0 0h12z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; }
-    input:focus, select:focus { outline: none; border-color: var(--blue); background: white; }
-
-    .calc-btn {
-      grid-column: 1 / -1;
+    .hero-cta-card-body {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 48px 36px;
+      color: white;
+      width: 100%;
+    }
+    .hero-cta-card-eyebrow {
+      color: var(--orange);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .hero-cta-card h2 {
+      font-size: clamp(1.6rem, 2.5vw, 2.1rem);
+      font-weight: 800;
+      line-height: 1.15;
+      color: white;
+      margin-bottom: 16px;
+    }
+    .hero-cta-card p {
+      font-size: .98rem;
+      color: rgba(255,255,255,.85);
+      line-height: 1.65;
+      margin-bottom: 32px;
+      max-width: 380px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .hero-cta-card-btn {
+      display: block;
+      width: 100%;
       background: var(--orange);
       color: white;
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
-      padding: 16px;
-      border: none;
+      padding: 17px 28px;
       border-radius: 8px;
+      border: none;
       cursor: pointer;
       transition: background .2s, transform .1s;
-      width: 100%;
-      margin-top: 4px;
+      margin-bottom: 14px;
+      font-family: inherit;
     }
-    .calc-btn:hover { background: var(--orange-dark); }
-    .calc-btn:active { transform: scale(.99); }
-
-    /* result panel */
-    .calc-result {
-      display: none;
-      grid-column: 1 / -1;
-      background: linear-gradient(135deg, #e8f5e9, #f0f9f0);
-      border: 2px solid var(--green);
-      border-radius: 10px;
-      padding: 24px 28px;
-      margin-top: 4px;
-    }
-    .calc-result.visible { display: block; }
-    .result-label { font-size: .85rem; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
-    .result-range { font-size: 2rem; font-weight: 800; color: var(--navy); }
-    .result-note { font-size: .85rem; color: var(--muted); margin-top: 8px; }
-    .result-breakdown { margin-top: 16px; border-top: 1px solid rgba(0,0,0,.08); padding-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .rb-item { font-size: .85rem; color: var(--text); }
-    .rb-item span { font-weight: 600; }
-    .cta-after-result {
-      display: block; margin-top: 18px;
-      background: var(--navy); color: white;
-      text-align: center; padding: 13px;
-      border-radius: 8px; font-weight: 700; font-size: .95rem;
-      transition: background .2s;
-    }
-    .cta-after-result:hover { background: var(--blue); text-decoration: none; }
+    .hero-cta-card-btn:hover { background: var(--orange-dark); }
+    .hero-cta-card-btn:active { transform: scale(.99); }
+    .hero-cta-card-disclaimer { font-size: .8rem; color: rgba(255,255,255,.58); }
 
     /* ── CONTENT SECTIONS ────────────────────────── */
     .section { padding: 72px 5%; max-width: 1100px; margin: 0 auto; }
@@ -486,7 +476,7 @@
       <img src="august-roofing-logo.jpg" alt="August Roofing &amp; Solar" />
     </a>
     <ul class="nav-links">
-      <li><a href="#calculator">Calculator</a></li>
+      <li><a href="#" onclick="openPSAICalculator(); return false;">Calculator</a></li>
       <li><a href="#materials">Materials</a></li>
       <li><a href="#labor">Labor Costs</a></li>
       <li><a href="#socal">SoCal Guide</a></li>
@@ -513,67 +503,14 @@
       <a class="hero-cta" href="tel:+18059739515">📞 Call for a Free Estimate</a>
       <div class="hero-disclaimer">No pressure. No obligation. Just honest answers.</div>
     </div>
-    <div class="hero-calc-wrap">
-      <div class="calc-wrapper">
-        <h2>Get Your Instant Estimate</h2>
-        <p class="calc-desc">Answer a few quick questions for a customized cost range.</p>
-        <div class="calc-grid">
-          <div class="form-group">
-            <label for="sqft">Home Square Footage</label>
-            <input type="number" id="sqft" placeholder="e.g. 2000" min="500" max="10000" />
-          </div>
-          <div class="form-group">
-            <label for="stories">Number of Stories</label>
-            <select id="stories">
-              <option value="1">1 Story</option>
-              <option value="2">2 Stories</option>
-              <option value="3">3+ Stories</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="material">Roofing Material</label>
-            <select id="material">
-              <option value="asphalt">Asphalt Shingles</option>
-              <option value="tile" selected>Concrete / Clay Tile</option>
-              <option value="metal">Metal Roofing</option>
-              <option value="coolroof">Cool Roof (Energy Star)</option>
-              <option value="slate">Slate</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="pitch">Roof Pitch / Complexity</label>
-            <select id="pitch">
-              <option value="low">Low / Flat (4:12 or less)</option>
-              <option value="medium" selected>Medium (4:12 – 7:12)</option>
-              <option value="steep">Steep / Complex (8:12+)</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="region">Your Region</label>
-            <select id="region">
-              <option value="la">Los Angeles (Beverly Hills, Hollywood, Burbank, Pasadena)</option>
-              <option value="sfv">San Fernando Valley (Granada Hills, Porter Ranch, Santa Clarita)</option>
-              <option value="conejo">Conejo Valley / Calabasas (Agoura Hills, Calabasas, Westlake Village, Malibu)</option>
-              <option value="vc">Ventura County (Thousand Oaks, Simi Valley, Moorpark, Camarillo)</option>
-              <option value="sb">Santa Barbara County / Montecito</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="removal">Remove Existing Roof?</label>
-            <select id="removal">
-              <option value="yes">Yes — tear-off needed</option>
-              <option value="no">No — overlay / new build</option>
-              <option value="unknown">Not sure</option>
-            </select>
-          </div>
-          <div class="calc-result" id="calcResult">
-            <div class="result-label">Your Estimated Cost Range</div>
-            <div class="result-range" id="resultRange">—</div>
-            <div class="result-note" id="resultNote"></div>
-            <div class="result-breakdown" id="resultBreakdown"></div>
-            <a class="cta-after-result" href="tel:+18059739515">📞 Get a Free On-Site Quote from August Roofing &amp; Solar</a>
-          </div>
-          <button class="calc-btn" onclick="calculateCost()">Calculate My Roof Cost →</button>
+    <div class="hero-cta-wrap">
+      <div class="hero-cta-card">
+        <div class="hero-cta-card-body">
+          <div class="hero-cta-card-eyebrow">Free Instant Estimate</div>
+          <h2>What Will Your New Roof Cost?</h2>
+          <p>Answer a few quick questions and get a personalized estimate for your Southern California home — powered by PSAI's AI roofing calculator.</p>
+          <button class="hero-cta-card-btn" onclick="openPSAICalculator()">Calculate My Roof Cost →</button>
+          <div class="hero-cta-card-disclaimer">No pressure. No obligation. Just honest answers.</div>
         </div>
       </div>
     </div>
@@ -1150,88 +1087,32 @@
 
 <!-- ──────────────────── SCRIPTS ──────────────── -->
 <script>
-  /* ── CALCULATOR ── */
-  function calculateCost() {
-    const sqft    = parseFloat(document.getElementById('sqft').value) || 0;
-    const stories = parseFloat(document.getElementById('stories').value);
-    const material = document.getElementById('material').value;
-    const pitch    = document.getElementById('pitch').value;
-    const region   = document.getElementById('region').value;
-    const removal  = document.getElementById('removal').value;
-
-    if (!sqft || sqft < 200) {
-      alert('Please enter your home\'s square footage to get an estimate.');
-      return;
-    }
-
-    // Roof area multiplier (roof is larger than floor area)
-    const roofMult = { 1: 1.25, 2: 1.05, 3: 0.95 };
-    const roofSqft = sqft * (roofMult[stories] || 1.25);
-
-    // Base cost per sq ft (installed) — SoCal pricing
-    const materialBase = {
-      asphalt:  { lo: 8.50,  hi: 14.00 },
-      tile:     { lo: 12.00, hi: 22.00 },
-      metal:    { lo: 16.00, hi: 32.00 },
-      coolroof: { lo: 9.00,  hi: 15.50 },
-      slate:    { lo: 28.00, hi: 45.00 },
-    };
-    const base = materialBase[material] || materialBase.tile;
-
-    // Pitch multiplier
-    const pitchMult = { low: 0.92, medium: 1.0, steep: 1.28 };
-    const pm = pitchMult[pitch] || 1.0;
-
-    // Stories multiplier (additional risk/staging for upper floors)
-    const storyMult = { 1: 1.0, 2: 1.12, 3: 1.22 };
-    const sm = storyMult[stories] || 1.0;
-
-    // Region multiplier
-    const regionMult = { la: 1.14, sfv: 1.08, conejo: 1.10, vc: 1.06, sb: 1.12 };
-    const rm = regionMult[region] || 1.08;
-
-    // Removal cost
-    const removalCost = removal === 'yes' ? roofSqft * 1.60 : (removal === 'unknown' ? roofSqft * 0.80 : 0);
-
-    // Calculate
-    const lo = Math.round((roofSqft * base.lo * pm * sm * rm + removalCost) / 100) * 100;
-    const hi = Math.round((roofSqft * base.hi * pm * sm * rm + removalCost) / 100) * 100;
-
-    // Display
-    const fmt = n => '$' + n.toLocaleString('en-US');
-    document.getElementById('resultRange').textContent = fmt(lo) + ' – ' + fmt(hi);
-
-    const matNames = { asphalt: 'Architectural Asphalt', tile: 'Concrete / Clay Tile', metal: 'Metal Roofing', coolroof: 'Cool Roof', slate: 'Natural Slate' };
-    const regionNames = { la: 'Los Angeles Area', sfv: 'San Fernando Valley', conejo: 'Conejo Valley / Calabasas', vc: 'Ventura County', sb: 'Santa Barbara County / Montecito' };
-
-    document.getElementById('resultNote').textContent =
-      'Estimate for a ' + Math.round(roofSqft).toLocaleString() + ' sq. ft. ' + matNames[material] + ' roof in the ' + regionNames[region] + '. Includes materials, labor, and tear-off. Permits not included.';
-
-    document.getElementById('resultBreakdown').innerHTML =
-      '<div class="rb-item">Roof area (est.): <span>' + Math.round(roofSqft).toLocaleString() + ' sq. ft.</span></div>' +
-      '<div class="rb-item">Material: <span>' + matNames[material] + '</span></div>' +
-      '<div class="rb-item">Pitch factor: <span>' + (pitch === 'steep' ? 'Steep (+28%)' : pitch === 'low' ? 'Low/Flat (-8%)' : 'Standard') + '</span></div>' +
-      '<div class="rb-item">Tear-off included: <span>' + (removal === 'yes' ? 'Yes' : removal === 'unknown' ? 'Allowance added' : 'No') + '</span></div>';
-
-    const result = document.getElementById('calcResult');
-    result.classList.add('visible');
-    result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-  }
-
   /* ── FAQ ACCORDION ── */
   function toggleFaq(btn) {
     const answer = btn.nextElementSibling;
     const isOpen = btn.classList.contains('open');
-    // Close all
     document.querySelectorAll('.faq-q.open').forEach(b => { b.classList.remove('open'); b.nextElementSibling.classList.remove('open'); });
-    // Open clicked (if it was closed)
     if (!isOpen) { btn.classList.add('open'); answer.classList.add('open'); }
   }
 
-  /* ── ENTER key in calculator ── */
-  document.querySelectorAll('.calc-wrapper input, .calc-wrapper select').forEach(el => {
-    el.addEventListener('keydown', e => { if (e.key === 'Enter') calculateCost(); });
-  });
+  /* ── PSAI CALCULATOR TRIGGER ── */
+  function openPSAICalculator() {
+    const psaiId = '728a2c4e-00e1-4ebf-a18a-8312b02890f7';
+    const container = document.getElementById(psaiId);
+    if (container) {
+      const trigger =
+        container.querySelector('[class*="toggle"]') ||
+        container.querySelector('[class*="trigger"]') ||
+        container.querySelector('[class*="tab"]') ||
+        container.querySelector('[class*="open"]') ||
+        container.querySelector('button');
+      if (trigger) { trigger.click(); return; }
+      container.style.display = 'block';
+    }
+  }
 </script>
+
+<!-- ── PSAI Roofing Calculator ── -->
+<script id='728a2c4e-00e1-4ebf-a18a-8312b02890f7' type='text/javascript'>var scr = document.createElement('script');scr.src='https://psai.azureedge.net/728a2c4e-00e1-4ebf-a18a-8312b02890f7.js?v='+Date.now();document.getElementsByTagName('body')[0].appendChild(scr);</script>
 </body>
 </html>
